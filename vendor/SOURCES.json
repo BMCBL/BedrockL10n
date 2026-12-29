@@ -1,0 +1,16 @@
+{
+  "upstream": "https://github.com/Chlna6666/Better-Minecraft-Bedrock-Launcher",
+  "commit": "37ce99e7954f0424738dcf23189e5df8c097ce14",
+  "components": {
+    "bedrock-leveldb": "0.7.0",
+    "bedrock-nbt": "0.1.0",
+    "bmcbl-plugin-api": "1.0.0",
+    "bmcbl-plugin-macros": "0.1.0"
+  },
+  "scope": "bedrock-leveldb and bedrock-nbt: initial standalone source snapshots from the specified base commit; local feature-import guard and standalone NBT dependency adaptation documented. BMCBL API and macro source synchronized at sdk_revision, preserving WIT 1.0.0.",
+  "local_updates": [
+    "bedrock-leveldb: guard async-only imports when the async feature is disabled.",
+    "bmcbl-plugin-api: synchronize BMCBL WIT-compatible workspace table/pane, path picker, native component panel, full-width select and enabled command helpers; original WIT 1.0.0 retained."
+  ],
+  "sdk_revision": "be11d0e09cd67bb0fcc29a5ab2551e5f64af8fbe"
+}

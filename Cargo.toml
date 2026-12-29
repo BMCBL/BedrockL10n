@@ -1,0 +1,8 @@
+[workspace]
+resolver = "3"
+members = ["native", "plugin"]
+exclude = ["vendor/bedrock-leveldb", "vendor/bedrock-nbt", "vendor/bmcbl-plugin-api", "vendor/bmcbl-plugin-macros"]
+[profile.dev]
+debug = 0
+[profile.release]
+strip = true
