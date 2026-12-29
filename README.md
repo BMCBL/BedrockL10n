@@ -1,5 +1,7 @@
 # BedrockL10n · 基岩资源翻译
 
+<img src="assets/icon.png" width="96" height="96" alt="BedrockL10n · 语言方块">
+
 BMCBL「工具箱 → 资源翻译」插件。选择 .mcworld、.mcpack、ZIP 或解包文件夹，扫描后直接在启动器中校对。首版安装包面向 Windows x86-64，须使用支持新版表单布局与原生模块授权的 BMCBL。按启动器本地插件导入流程选择 dist 内 .bmcblx，点击「打开工具」，首次打开使用 SDK 共用原生组件状态面板：明确提示组件随包安装、无需下载；点击启用核查授权，若未授权则由宿主提示。取消授权不执行组件，可重新启用；后续直接复用已批准的相同组件。不更改启动器全局配置，也不自动联网。
 
 ### 从选择到导出
@@ -17,7 +19,7 @@ BMCBL「工具箱 → 资源翻译」插件。选择 .mcworld、.mcpack、ZIP �
 - 存储层与 WorldPort 同源，直接采用 BMCBL 的 bedrock-leveldb 和 bedrock-nbt，不启动 Bedrock 服务端，不安装额外运行时。地图翻译不需要解码重建地形。
 
 ### 桌面工作台兼容性
-0.1.10 需要支持新版插件 workspace 及公共路径选择的 BMCBL 宿主，已验证的兼容宿主基线为 [BMCBL be11d0e0](https://github.com/Chlna6666/Better-Minecraft-Bedrock-Launcher/commit/be11d0e09cd67bb0fcc29a5ab2551e5f64af8fbe)。WIT 1.0.0 保持不变；旧插件继续使用原布局。workspace_page / workspace_pane 声明固定工具栏、结果和编辑区、状态栏。manifest [workspaces.localize] 的 stacked_table 选择全宽表格和按实际容器尺寸分配的比较编辑器；table_columns 声明列标题、宽度，multiline_inputs 指定公共 PlainText 编辑器的 action 前缀。View::path_picker 请求宿主系统选择框，取消不触发 I/O；View::select_full 与 command_enabled 分别声明等宽选择器和真实禁用控件。不再依赖独立 rfd 对话框，不用窗口高度猜测编辑器尺寸。
+0.1.11 需要支持新版插件 workspace 及公共路径选择的 BMCBL 宿主，已验证的兼容宿主基线为 [BMCBL be11d0e0](https://github.com/Chlna6666/Better-Minecraft-Bedrock-Launcher/commit/be11d0e09cd67bb0fcc29a5ab2551e5f64af8fbe)。WIT 1.0.0 保持不变；旧插件继续使用原布局。workspace_page / workspace_pane 声明固定工具栏、结果和编辑区、状态栏。manifest [workspaces.localize] 的 stacked_table 选择全宽表格和按实际容器尺寸分配的比较编辑器；table_columns 声明列标题、宽度，multiline_inputs 指定公共 PlainText 编辑器的 action 前缀。View::path_picker 请求宿主系统选择框，取消不触发 I/O；View::select_full 与 command_enabled 分别声明等宽选择器和真实禁用控件。不再依赖独立 rfd 对话框，不用窗口高度猜测编辑器尺寸。
 
 ### 构建 / 验证
 PowerShell 7、仓库指定的 Rust 工具链（含 wasm32-wasip2）、Python 3。根目录运行 pwsh -File scripts/build.ps1，离线可加 -Offline。执行 cargo test --locked -p bedrock-l10n-plugin、cargo test --locked --release -p bedrock-l10n-native --tests。发行文件包含 .bmcblx 与 SHA-256 校验文件，原生库与 WASM 均在构建时校验；归档同步附带锁定依赖及独立许可库的许可证声明。GitHub Actions 在 Windows x86-64 上构建并测试，v<版本> 标签与 Cargo 插件版本一致时才创建发行。实际网络测试单独用 cargo test --locked --release -p bedrock-l10n-native --test roundtrip bilibili_public_single_fixture -- --ignored --nocapture；只发送合成句子。引擎与 UI 共用一个 target；无需单独安装 Java、Python 运行时或游戏服务端才能使用安装包。语言质量：逐条判断假名、汉字、韩文与拉丁文字，可见文本混写也整条翻译；语言猜测不是强制规则。数字、命名空间 ID、占位符和格式码在请求前替换为标记，并校验顺序和数量后恢复。中文译文如仍有疑似外语，最多再请模型检查一次，仍有疑问则标为「待复核」，绝不自动采用。汉字短句无法单凭字形区分中日文，专有名词不强制改写。

@@ -54,7 +54,7 @@ dependencies = [
 
 [[package]]
 name = "bedrock-l10n-plugin"
-version = "0.1.10"
+version = "0.1.11"
 dependencies = [
  "bmcbl_plugin_api",
  "serde_json",

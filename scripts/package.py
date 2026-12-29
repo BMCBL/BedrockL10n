@@ -10,6 +10,7 @@ import json
 import os
 import re
 import subprocess
+import struct
 import sys
 import tomllib
 import zipfile
@@ -27,6 +28,11 @@ if os.environ.get("GITHUB_REF_TYPE") == "tag":
     assert os.environ["GITHUB_REF_NAME"] == f"v{version}", "Git tag must match plugin version"
 native_bytes = dll.read_bytes()
 wasm_bytes = wasm.read_bytes()
+icon_path = "assets/icon.png"
+icon_bytes = (root / icon_path).read_bytes()
+# PNG signature and IHDR: exact 256px square, 8-bit RGBA.
+assert icon_bytes[:16] == b"\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR"
+assert struct.unpack(">IIBB", icon_bytes[16:26]) == (256, 256, 8, 6)
 assert len(sys.argv) == 2 and sha(native_bytes) == sys.argv[1]
 assert wasm_bytes[:8] == b"\x00asm\x0d\x00\x01\x00"
 filename = f"bedrock-l10n-{version}-windows-x86_64.bmcblx"
@@ -44,6 +50,7 @@ license = "GPL-3.0-only"
 load_order = "startup"
 tags = ["world", "translation"]
 readme = "README.md"
+icon = "{icon_path}"
 package_hash = "sha256:{sha(wasm_bytes)}"
 capabilities = ["ui.page"]
 
@@ -110,6 +117,7 @@ def write_entry(z: zipfile.ZipFile, name: str, data: bytes) -> None:
 entries = {
     "plugin.toml": meta.encode("utf-8"), "plugin.wasm": wasm_bytes,
     "native/windows-x86_64/module.dll": native_bytes,
+    icon_path: icon_bytes,
     **{n: (root / n).read_bytes() for n in ("README.md", "NOTICE.md", "LICENSE")},
     **notices(),
 }
@@ -124,6 +132,7 @@ try:
         assert sha(z.read("native/windows-x86_64/module.dll")) == sys.argv[1]
         manifest = tomllib.loads(z.read("plugin.toml").decode("utf-8"))
         assert sha(z.read("plugin.wasm")) == manifest["package_hash"].removeprefix("sha256:")
+        assert manifest["icon"] == icon_path and z.read(manifest["icon"]) == icon_bytes
     tmp.replace(out)
 finally:
     tmp.unlink(missing_ok=True)

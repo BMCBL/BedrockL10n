@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title description">
+  <title id="title">BedrockL10n</title>
+  <desc id="description">An indigo cube bearing the Latin letter A and Chinese character 文 on two adjacent faces.</desc>
+  <path fill="#3533A1" d="M12 38Q12 35.5 16.6 33L59 10.7Q64 8 69 10.7L111.4 33Q116 35.5 116 38V87Q116 92.3 111 95L68 117.8Q64 120 60 117.8L17 95Q12 92.3 12 87Z"/>
+  <path fill="#A5B4FC" d="M59 10.7Q64 8 69 10.7L111.4 33Q116 35.5 111.4 38L64 63 16.6 38Q12 35.5 16.6 33Z"/>
+  <path fill="#5754D9" d="M12 38Q12 35.5 16.6 38L64 63V116.5Q64 120 60 117.8L17 95Q12 92.3 12 87Z"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="6.7" stroke-linecap="round" stroke-linejoin="round"
+     transform="matrix(1 .527 0 1 12 35)">
+    <path d="m13 39 13-28 13 28M19 28h14"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"
+     transform="matrix(1 -.527 0 1 64 63)">
+    <path d="m24 9 4 5M9 21h34M33 21Q28 35 11 43M17 25Q23 36 41 43"/>
+  </g>
+</svg>
